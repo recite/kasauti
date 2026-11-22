@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Changelog archaeology for statistical software: which package bugs were live when a paper was written, and did its scripts touch them?"
 readme = "README.md"
 license = "MIT"
-authors = [{ name = "Gaurav Sood", email = "gsood07@gmail.com" }]
+authors = [{ name = "Gaurav Sood" }]
 keywords = ["statistics", "reproducibility", "replication", "software-archaeology", "changelogs"]
 requires-python = ">=3.11"
 dependencies = [
