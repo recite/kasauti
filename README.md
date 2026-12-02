@@ -18,7 +18,7 @@ How far back we can test depends on what still runs. Using the current-R build e
 
 ## Do R and Python give the same answer?
 
-In Milaan’s 500-case survey, **236 cases ran an R implementation and a Python implementation on the same inputs**. The answers agreed within the numerical tolerance in **200** and differed in **36**. One example is the median absolute deviation. Asked for the median distance from the sample median, Python’s SciPy returned **4.5**. R’s `stats::mad()` multiplied that distance by a factor used to estimate the standard deviation of normal data and returned **6.6717**. Setting `constant = 1` in R reproduced **4.5**. [Measured comparisons and settings](docs/milaan-comparisons.csv)
+In Milaan’s 500-case survey, **236 cases ran an R implementation and a Python implementation on the same inputs**. The answers agreed within the numerical tolerance in **200** and differed in **36**. One example is the median absolute deviation. Asked for the median distance from the sample median, Python’s SciPy returned **4.5**. R’s `stats::mad()` multiplied that distance by a factor used to estimate the standard deviation of normal data and returned **6.6717**. Setting `constant = 1` in R reproduced **4.5**. [Survey measurements](https://github.com/recite/milaan/blob/main/survey500/results/pairs.csv) · [Kasauti’s archived comparison table](docs/milaan-comparisons.csv)
 
 | Comparison in the survey | Pairs tested | Agreed within tolerance | Flagged |
 |---|---:|---:|---:|
@@ -28,24 +28,7 @@ In Milaan’s 500-case survey, **236 cases ran an R implementation and a Python 
 
 An earlier comparison shows what this can cost in a regression table. On the same time series, R’s `sandwich::NeweyWest()` gave a slope standard error of **3.368**. Python’s statsmodels gave **0.478** with three lags. The R default applies a step called prewhitening to the regression’s score series and selects the lag length from the data. Turning off prewhitening and setting three lags in R reproduced **0.478**. The corresponding t statistics were about **0.6 and 4.3**. This case predates the survey. [Data and step-by-step comparison](https://github.com/recite/milaan/blob/main/cases/robust_se/hac_newey_west/NOTES.md)
 
-## Where did the calculations diverge?
-
-One surveyed case differed both across packages and across releases, giving **39 flagged pairs across 38 cases**. All **nine** cases with a diagnosed, material difference for the same intended quantity came from the R–Python comparisons. Three of the nine deliberately contrasted explicit policies. The procedures were chosen for breadth, so these counts describe the tested inputs. [Labeled findings](docs/milaan-comparisons.csv) · [Milaan project](https://github.com/recite/milaan)
-
-| Where the difference first entered | Flagged pairs | Same intended quantity and material consequence |
-|---|---:|---:|
-| Effective data (rows, values, weights or time windows used) | 13 | 6 |
-| Target quantity computed | 4 | 1 |
-| Point-estimation rule | 13 | 1 |
-| Uncertainty or decision rule | 5 | 0 |
-| Computational execution | 3 | 1 |
-| Output extraction or comparison | 0 | 0 |
-| Cause unresolved | 1 | 0 |
-| **Total** | **39** | **9** |
-
-Read the first row as follows. In 13 comparisons, the calculations first parted ways in the data they actually used. In six, we could establish that the analyst wanted the same quantity and the difference mattered on the fixture. For example, both calls were asked for the return on the same portfolio. Python’s pandas matched weights to assets by name and gave **33.25%**. Base R multiplied the vectors by position, assigned the 50% equity weight to a different asset and gave **16.50%**. Of the other seven, four deliberately defined different populations or summaries and three left the intended definition unclear. [Individual judgments](docs/milaan-comparisons.csv)
-
-The linked table preserves the 39 flagged primary pairs from Milaan’s findings ledger, with package versions, observed values and the reason for each judgment. The labels also record what an analyst could reasonably expect. A missing-value policy may be an explicit choice. A generic standard-deviation call can silently choose between divisors of *n* and *n* − 1 even when both analysts want population dispersion. Each comparison gets a separate judgment of whether the consequence is material, negligible or unclear. For example, a prediction can move beyond the numerical tolerance while its practical importance remains unclear because the task specifies no decision or cost of error.
+Milaan maintains the reason codes, case labels and running tally for these comparisons. Its README shows how to read each code with a measured example. Kasauti follows verified defects across releases and into downstream results. [Milaan’s reason codes and examples](https://github.com/recite/milaan#why-do-results-diverge) · [Case-by-case evidence](https://github.com/recite/milaan/blob/main/findings/labels.csv)
 
 ## Does a discrepancy reach the reported decision?
 
