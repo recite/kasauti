@@ -1,0 +1,101 @@
+{
+  "question": "Does a real replication script use an uncorrected standard deviation as input to a standard error or confidence-interval calculation?",
+  "screen": {
+    "source": "Softverse local build/tally, mentions.parquet and files.parquet; additional screen of 1,317 readable .py/.ipynb files in the local corpus copy.",
+    "index_denom": {
+      "all_mention_rows": 14853082,
+      "deposits_with_python_files": {
+        "dataverse": 536,
+        "zenodo": 237
+      },
+      "readable_python_or_notebook_files_searched": 1317
+    },
+    "named_procedures": {
+      "ttest_ind_from_stats": {
+        "mention_count": 15,
+        "deposit_count": 1,
+        "deposits_with_authored_analysis_calls_found": 0,
+        "false_positive_deposit": "10.7910/DVN/GXLO3P",
+        "reason": "All 15 records point to a vendored scipy/stats/tests/test_stats.py file despite its inclusion in the analysis set."
+      },
+      "effectsize_smd": {
+        "mention_count": 0
+      }
+    },
+    "sd_search": "Reviewed same-line standard deviation and square-root expressions in Python/notebook strings retrieved for named std/nanstd/sqrt/interval/ppf calls (3,300 mention records reviewed by regex; 35 distinct file/line hits including irrelevant expressions). The regex is a lead generator and cannot detect all aliases, intermediate assignments or packages."
+  },
+  "positive": {
+    "deposit_doi": "10.7910/DVN/3BRWKK",
+    "public_url": "https://doi.org/10.7910/DVN/3BRWKK",
+    "title": "Replication Data for: \"RELATIO: Text Semantics Capture Political and Economic Narratives\"",
+    "dataverse_version": "1.0",
+    "license": "CC0 1.0",
+    "source_files": [
+      {
+        "file_id": 6787746,
+        "filename": "predict_partisanship_entities.py",
+        "url": "https://dataverse.harvard.edu/file.xhtml?fileId=6787746",
+        "md5": "b0173d31d54bd5e46f912648726d015e",
+        "cv_setting_line": 21,
+        "producer_consumer_lines": [
+          [
+            75,
+            76
+          ],
+          [
+            92,
+            93
+          ]
+        ]
+      },
+      {
+        "file_id": 6787736,
+        "filename": "predict_partisanship_narratives.py",
+        "url": "https://dataverse.harvard.edu/file.xhtml?fileId=6787736",
+        "md5": "bc8d3aa2177bdfcd368a434588704aad",
+        "cv_setting_line": 22,
+        "producer_consumer_lines": [
+          [
+            84,
+            85
+          ],
+          [
+            100,
+            101
+          ]
+        ]
+      }
+    ],
+    "verification": "Official Harvard Dataverse API returned title, version, public file IDs and MD5 values. Both recovered local full-text files match the public checksums byte-for-byte.",
+    "procedure_chain": "For training and test data separately, each script obtains five fold accuracies from sklearn.model_selection.cross_val_score, which returns a NumPy ndarray. Its method std() with no ddof computes descriptive variance with divisor five. The scripts report mean accuracy plus or minus 1.96 times this standard deviation divided by the square root of five.",
+    "consumer_calls": 4,
+    "scripts": 2,
+    "deposits": 1,
+    "ratio_of_half_widths_ddof0_to_ddof1": 0.8944271909999159,
+    "percent_narrower_vs_corrected": 10.557280900008415,
+    "denominator_comparison": "For any nonconstant set of five scores, changing only ddof=0 to ddof=1 multiplies the reported margin by sqrt(5/4). Scores and absolute margin values were not independently reproduced.",
+    "limitations": [
+      "This case verifies the calculation in research code. Source executions and their numerical influence on a published result were not verified.",
+      "Cross-validation folds share training data. Neither a denominator adjustment nor a 1.96 multiplier alone establishes 95% coverage.",
+      "This case is an analyst-constructed uncertainty calculation. The scripts do not call SciPy's summary t-test or statsmodels' standardized mean difference.",
+      "The index cannot establish corpus-wide prevalence. Unmounted raw corpus volumes prevent exhaustive data-flow inspection."
+    ]
+  },
+  "negative_control": {
+    "doi": "10.7910/DVN/0C6XEQ",
+    "filename": "shape.py",
+    "file_id": 13607038,
+    "url": "https://dataverse.harvard.edu/file.xhtml?fileId=13607038",
+    "lines": [
+      483,
+      523,
+      1147
+    ],
+    "disposition": "In the published script every candidate receiver is a pandas DataFrame constructed on the previous line. Its std() uses ddof=1. Counting method names alone would have produced a false positive."
+  },
+  "api_sources": [
+    "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.cross_val_score.html",
+    "https://numpy.org/doc/stable/reference/generated/numpy.std.html",
+    "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_ind_from_stats.html"
+  ]
+}

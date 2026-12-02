@@ -1,0 +1,50 @@
+{
+  "python": "3.13.16",
+  "numpy": "2.2.0",
+  "scipy": "1.16.3",
+  "otava_analysis_sha256": "ebe1ac36a4e53218447a642e9eff011daee18764645be6e044c34ebbbc471603",
+  "otava_base_sha256": "0977a6081e8d79994ba5f5ac55a300eded93fdad118ba1cd5acad4804c0ba27b",
+  "left": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "right": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "threshold": 0.05,
+  "candidate_index": 4,
+  "otava_group_sds": [
+    1.118033988749895,
+    1.118033988749895
+  ],
+  "otava_compare_p": 0.04469042527590015,
+  "otava_candidate_p": 0.04469042527590015,
+  "otava_candidate_is_significant": true,
+  "raw_ttest_df": 6.0,
+  "raw_ttest_statistic": -2.1908902300206643,
+  "raw_ttest_p": 0.07098765432098764,
+  "raw_ttest_reject": false,
+  "automatic_detector": {
+    "series": [
+      0,
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "default_threshold": 0.001,
+    "retained_indexes": [
+      4
+    ],
+    "candidate_four_p": 0.0007303153662989309,
+    "raw_candidate_four_p": 0.0015474212145409386
+  }
+}

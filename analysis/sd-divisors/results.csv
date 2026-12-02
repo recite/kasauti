@@ -1,0 +1,14 @@
+path,version,quantity,value
+NumPy array.std default,2.5.1,group SD,1.118033988749895
+SciPy sem default,1.18.0,group mean SE,0.6454972243679028
+SciPy raw observations,1.18.0,p,0.07098765432098765
+SciPy supplied SD ddof=0,1.18.0,p,0.04469042527590023
+statsmodels descriptive ddof=0,0.14.6,p,0.07098765432098765
+SciPy supplied SD ddof=1,1.18.0,p,0.07098765432098765
+statsmodels descriptive ddof=1,0.14.6,p,0.07098765432098765
+fixed null comparison n=2/group,1.18.0,rejection probability with wrong SD,0.09317947618363942
+fixed null comparison n=4/group,1.18.0,rejection probability with wrong SD,0.07838216955381276
+fixed null comparison n=5/group,1.18.0,rejection probability with wrong SD,0.07306966677836044
+fixed null comparison n=10/group,1.18.0,rejection probability with wrong SD,0.06163207377266403
+fixed null comparison n=20/group,1.18.0,rejection probability with wrong SD,0.05578621690469911
+fixed null comparison n=100/group,1.18.0,rejection probability with wrong SD,0.0511482675953196
